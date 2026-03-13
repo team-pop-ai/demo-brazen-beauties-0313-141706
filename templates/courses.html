@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemology Courses - Brazen Beauties</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #faf9f5;
+            color: #4a4845;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, button, label, .label, nav, .badge, th {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        .app-header {
+            background: #ffffff;
+            border-bottom: 1px solid #e8e6dc;
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            color: #141413;
+        }
+
+        .logo {
+            font-size: 20px;
+            color: #d97757;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a4845;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #d97757;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e8e6dc;
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 24px;
+        }
+
+        .course-card {
+            background: #ffffff;
+            border: 1px solid #e8e6dc;
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .course-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .course-price {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            color: #d97757;
+            font-size: 24px;
+        }
+
+        .course-title {
+            font-size: 20px;
+            color: #141413;
+            margin-bottom: 8px;
+        }
+
+        .course-description {
+            color: #4a4845;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .course-modules {
+            background: #f0efe9;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .course-modules h4 {
+            color: #141413;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .module-list {
+            list-style: none;
+        }
+
+        .module-list li {
+            padding: 4px 0;
+            font-size: 13px;
+            color: #4a4845;
+        }
+
+        .module-list li:before {
+            content: "→ ";
+            color: #d97757;
+            font-weight: bold;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .badge-green { color: #788c5d; background: #e8eddf; }
+        .badge-blue { color: #6a9bcc; background: #e3eef7; }
+
+        .btn-primary {
+            background: #d97757;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #b85e3a;
+        }
+
+        .enrollment-form {
+            background: #f0efe9;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 16px;
+            display: none;
+        }
+
+        .field-label {
+            display: block;
+            font-family: 'Roboto', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            color: #b0aea5;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 7px;
+        }
+
+        input {
+            background: #ffffff;
+            border: 1px solid #e8e6dc;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 14px;
+            color: #141413;
+            width: 100%;
+            margin-bottom: 16px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #d97757;
+        }
+
+        .enrollment-success {
+            background: #e8eddf;
+            border: 1px solid #b8ccaa;
+            border-radius: 8px;
+            padding: 16px;
+            color: #4a6a3a;
+            margin-top: 16px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo">💎 Brazen Beauties</div>
+        <nav class="nav-links">
+            <a href="/">Dashboard</a>
+            <a href="/courses">Courses</a>
+            <a href="/social">Social Media</a>
+            <a href="/leads">Leads</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 style="margin-bottom: 8px; color: #141413;">Gemology Courses</h1>
+        <p style="color: #b0aea5; margin-bottom: 32px;">Learn from 25 years of certified gemology expertise</p>
+
+        <div class="course-grid">
+            {% for course in courses %}
+            <div class="course-card">
+                <div class="course-header">
+                    <div>
+                        <h3 class="course-title">{{ course.title }}</h3>
+                        <span class="badge badge-blue">{{ course.duration }}</span>
+                        <span class="badge badge-green">{{ course.enrolled }} enrolled</span>
+                    </div>
+                    <div class="course-price">${{ course.price }}</div>
+                </div>
+                
+                <p class="course-description">{{ course.description }}</p>
+                
+                <div class="course-modules">
+                    <h4>What You'll Learn:</h4>
+                    <ul class="module-list">
+                        {% for module in course.modules %}
+                        <li>{{ module }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                
+                <button class="btn-primary" onclick="showEnrollment('{{ course.id }}')">
+                    Enroll Now - ${{ course.price }}
+                </button>
+                
+                <div id="enrollment-{{ course.id }}" class="enrollment-form">
+                    <h4 style="margin-bottom: 16px;">Enroll in {{ course.title }}</h4>
+                    <form onsubmit="submitEnrollment(event, '{{ course.id }}')">
+                        <label class="field-label">Full Name</label>
+                        <input type="text" name="student_name" required>
+                        
+                        <label class="field-label">Email Address</label>
+                        <input type="email" name="student_email" required>
+                        
+                        <button type="submit" class="btn-primary">Complete Enrollment</button>
+                    </form>
+                    
+                    <div id="success-{{ course.id }}" class="enrollment-success">
+                        ✅ Enrollment successful! Check your email for course access.
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <script>
+        function showEnrollment(courseId) {
+            const form = document.getElementById('enrollment-' + courseId);
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+
+        async function submitEnrollment(event, courseId) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const formData = new FormData(form);
+            formData.append('course_id', courseId);
+            
+            try {
+                const response = await fetch('/enroll', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    form.style.display = 'none';
+                    document.getElementById('success-' + courseId).style.display = 'block';
+                    
+                    // Update enrollment count (simple demo)
+                    setTimeout(() => {
+                        location.reload();
+                    }, 2000);
+                } else {
+                    alert('Enrollment failed: ' + (result.error || 'Unknown error'));
+                }
+            } catch (error) {
+                alert('Enrollment failed: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

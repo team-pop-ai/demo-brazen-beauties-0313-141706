@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brazen Beauties AI Business Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #faf9f5;
+            color: #4a4845;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, button, label, .label, nav, .badge, th {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        .app-header {
+            background: #ffffff;
+            border-bottom: 1px solid #e8e6dc;
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            color: #141413;
+        }
+
+        .logo {
+            font-size: 20px;
+            color: #d97757;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a4845;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #d97757;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e8e6dc;
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .metric-value {
+            font-size: 32px;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            color: #141413;
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: #b0aea5;
+            margin-top: 4px;
+        }
+
+        .section-label {
+            font-family: 'Roboto', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            color: #b0aea5;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 14px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .three-col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .course-card {
+            background: #ffffff;
+            border: 1px solid #e8e6dc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .course-price {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            color: #d97757;
+            font-size: 18px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .badge-green { color: #788c5d; background: #e8eddf; }
+        .badge-orange { color: #d97757; background: #f5e6df; }
+        .badge-blue { color: #6a9bcc; background: #e3eef7; }
+
+        .social-post {
+            background: #f0efe9;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .post-content {
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .post-meta {
+            font-size: 12px;
+            color: #b0aea5;
+        }
+
+        .lead-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0efe9;
+        }
+
+        .lead-item:last-child {
+            border-bottom: none;
+        }
+
+        .lead-info h4 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .lead-details {
+            font-size: 12px;
+            color: #b0aea5;
+        }
+
+        .btn-primary {
+            background: #d97757;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 22px;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: #b85e3a;
+        }
+
+        .voice-agent-note {
+            background: #e3eef7;
+            border: 1px solid #b8d4eb;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .voice-agent-note h3 {
+            color: #6a9bcc;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo">💎 Brazen Beauties</div>
+        <nav class="nav-links">
+            <a href="/">Dashboard</a>
+            <a href="/courses">Courses</a>
+            <a href="/social">Social Media</a>
+            <a href="/leads">Leads</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 style="margin-bottom: 8px; color: #141413;">AI Business Platform</h1>
+        <p style="color: #b0aea5; margin-bottom: 32px;">Monetize your 25 years of gemology expertise with AI-powered automation</p>
+
+        <!-- Voice Agent Notice -->
+        <div class="voice-agent-note">
+            <h3>🎙️ Voice AI Agent</h3>
+            <p style="color: #4a6a8a;">Your voice AI agent is ready and handles customer calls in real-time using your business knowledge. This will be demonstrated live during our call.</p>
+        </div>
+
+        <!-- Analytics Row -->
+        <div class="metrics-row">
+            <div class="card">
+                <div class="metric-value">${{ analytics.course_revenue }}</div>
+                <div class="metric-label">Course Revenue</div>
+            </div>
+            <div class="card">
+                <div class="metric-value">{{ analytics.total_students }}</div>
+                <div class="metric-label">Students Enrolled</div>
+            </div>
+            <div class="card">
+                <div class="metric-value">{{ analytics.total_leads }}</div>
+                <div class="metric-label">Total Leads</div>
+            </div>
+            <div class="card">
+                <div class="metric-value">{{ analytics.leads_this_week }}</div>
+                <div class="metric-label">New This Week</div>
+            </div>
+        </div>
+
+        <!-- Two Column Layout -->
+        <div class="two-col">
+            <!-- Course Platform -->
+            <div>
+                <div class="section-label">Course Platform</div>
+                <div class="card">
+                    <h3 style="margin-bottom: 16px;">Gemology Courses</h3>
+                    {% for course in courses[:3] %}
+                    <div class="course-card">
+                        <h4>{{ course.title }}</h4>
+                        <p style="font-size: 13px; color: #b0aea5; margin: 4px 0;">{{ course.description[:80] }}...</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+                            <span class="course-price">${{ course.price }}</span>
+                            <span class="badge badge-green">{{ course.enrolled }} enrolled</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    <a href="/courses" class="btn-primary">View All Courses</a>
+                </div>
+            </div>
+
+            <!-- Lead Management -->
+            <div>
+                <div class="section-label">Recent Leads</div>
+                <div class="card">
+                    <h3 style="margin-bottom: 16px;">New Inquiries</h3>
+                    {% for lead in recent_leads[:6] %}
+                    <div class="lead-item">
+                        <div class="lead-info">
+                            <h4>{{ lead.name }}</h4>
+                            <div class="lead-details">{{ lead.type }} • {{ lead.source }}</div>
+                        </div>
+                        <span class="badge {% if lead.status == 'New' %}badge-orange{% elif lead.status == 'Contacted' %}badge-blue{% else %}badge-green{% endif %}">{{ lead.status }}</span>
+                    </div>
+                    {% endfor %}
+                    <a href="/leads" class="btn-primary" style="margin-top: 16px;">Manage All Leads</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Social Media Section -->
+        <div class="section-label">Social Media Automation</div>
+        <div class="card">
+            <h3 style="margin-bottom: 16px;">Recent Posts</h3>
+            <div class="three-col">
+                {% for post in recent_posts %}
+                <div class="social-post">
+                    <div class="post-content">{{ post.content[:100] }}...</div>
+                    <div class="post-meta">
+                        {{ post.platform }} • {{ post.engagement.likes }} likes • {{ post.engagement.comments }} comments
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <a href="/social" class="btn-primary" style="margin-top: 16px;">Social Dashboard</a>
+        </div>
+    </main>
+</body>
+</html>

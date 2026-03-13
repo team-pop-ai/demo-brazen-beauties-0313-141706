@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Automation - Brazen Beauties</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #faf9f5;
+            color: #4a4845;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, button, label, .label, nav, .badge, th {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        .app-header {
+            background: #ffffff;
+            border-bottom: 1px solid #e8e6dc;
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            color: #141413;
+        }
+
+        .logo {
+            font-size: 20px;
+            color: #d97757;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a4845;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #d97757;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e8e6dc;
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 24px;
+        }
+
+        .field-label {
+            display: block;
+            font-family: 'Roboto', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            color: #b0aea5;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 7px;
+        }
+
+        input, select, textarea {
+            background: #ffffff;
+            border: 1px solid #e8e6dc;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 14px;
+            color: #141413;
+            width: 100%;
+            margin-bottom: 16px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #d97757;
+        }
+
+        .btn-primary {
+            background: #d97757;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #b85e3a;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .social-post {
+            background: #f0efe9;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .platform-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .instagram { background: #fce8e7; color: #c0463a; }
+        .facebook { background: #e3eef7; color: #6a9bcc; }
+
+        .post-content {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .post-hashtags {
+            color: #d97757;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .post-engagement {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: #b0aea5;
+        }
+
+        .loading-state {
+            text-align: center;
+            color: #d97757;
+            padding: 48px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 15px;
+        }
+
+        .generated-post {
+            background: #ffffff;
+            border: 1px solid #d97757;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 16px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo">💎 Brazen Beauties</div>
+        <nav class="nav-links">
+            <a href="/">Dashboard</a>
+            <a href="/courses">Courses</a>
+            <a href="/social">Social Media</a>
+            <a href="/leads">Leads</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 style="margin-bottom: 8px; color: #141413;">Social Media Automation</h1>
+        <p style="color: #b0aea5; margin-bottom: 32px;">AI-generated event promotion posts in your voice</p>
+
+        <div class="two-col">
+            <!-- Post Generator -->
+            <div class="card">
+                <h3 style="margin-bottom: 20px;">Generate Event Post</h3>
+                <form id="postForm">
+                    <label class="field-label">Event Type</label>
+                    <select name="event_type" required>
+                        <option value="">Select event type...</option>
+                        <option value="Pop-up Market">Pop-up Market</option>
+                        <option value="Farmers Market">Farmers Market</option>
+                        <option value="Craft Fair">Craft Fair</option>
+                        <option value="Private Party">Private Party</option>
+                        <option value="Wedding Expo">Wedding Expo</option>
+                        <option value="Holiday Market">Holiday Market</option>
+                        <option value="Boutique Partnership">Boutique Partnership</option>
+                    </select>
+
+                    <label class="field-label">Event Date</label>
+                    <input type="date" name="event_date" required>
+
+                    <label class="field-label">Location</label>
+                    <input type="text" name="event_location" placeholder="e.g. Downtown Arts District, Main Street Market" required>
+
+                    <button type="submit" class="btn-primary">
+                        Generate Post with AI ✨
+                    </button>
+                </form>
+
+                <div id="loadingState" class="loading-state" style="display: none;">
+                    <div style="font-size:32px; margin-bottom:12px;">⏳</div>
+                    AI is crafting your post...
+                </div>
+
+                <div id="generatedPost" class="generated-post">
+                    <h4 style="color: #d97757; margin-bottom: 12px;">Generated Post</h4>
+                    <div id="postContent" class="post-content"></div>
+                    <div id="postHashtags" class="post-hashtags"></div>
+                </div>
+            </div>
+
+            <!-- Recent Posts -->
+            <div>
+                <h3 style="margin-bottom: 20px;">Recent Posts</h3>
+                {% for post in posts %}
+                <div class="social-post">
+                    <div class="post-header">
+                        <span class="platform-badge {{ post.platform.lower() }}">{{ post.platform }}</span>
+                        <span style="font-size: 12px; color: #b0aea5;">{{ post.date }}</span>
+                    </div>
+                    
+                    <div class="post-content">{{ post.content }}</div>
+                    
+                    {% if post.hashtags %}
+                    <div class="post-hashtags">{{ post.hashtags | join(' ') }}</div>
+                    {% endif %}
+                    
+                    <div class="post-engagement">
+                        <span>❤️ {{ post.engagement.likes }}</span>
+                        <span>💬 {{ post.engagement.comments }}</span>
+                        <span>📤 {{ post.engagement.shares }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('postForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const submitButton = e.target.querySelector('button[type="submit"]');
+            const loadingState = document.getElementById('loadingState');
+            const generatedPost = document.getElementById('generatedPost');
+            
+            // Show loading
+            submitButton.disabled = true;
+            loadingState.style.display = 'block';
+            generatedPost.style.display = 'none';
+            
+            try {
+                const response = await fetch('/generate-post', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.post) {
+                    document.getElementById('postContent').textContent = result.post;
+                    document.getElementById('postHashtags').textContent = result.hashtags.join(' ');
+                    generatedPost.style.display = 'block';
+                } else {
+                    alert('Failed to generate post');
+                }
+            } catch (error) {
+                alert('Error generating post: ' + error.message);
+            } finally {
+                submitButton.disabled = false;
+                loadingState.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

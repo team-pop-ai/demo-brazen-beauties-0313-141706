@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Management - Brazen Beauties</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #faf9f5;
+            color: #4a4845;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, button, label, .label, nav, .badge, th {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        .app-header {
+            background: #ffffff;
+            border-bottom: 1px solid #e8e6dc;
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            color: #141413;
+        }
+
+        .logo {
+            font-size: 20px;
+            color: #d97757;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a4845;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #d97757;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e8e6dc;
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .table-wrapper {
+            background: #ffffff;
+            border: 1px solid #e8e6dc;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            font-family: 'Roboto', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            color: #b0aea5;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 10px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e8e6dc;
+            background: #faf9f5;
+        }
+
+        td {
+            padding: 13px 16px;
+            font-size: 14px;
+            font-family: 'Open Sans', sans-serif;
+            border-bottom: 1px solid #f0efe9;
+            color: #4a4845;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .badge-green { color: #788c5d; background: #e8eddf; }
+        .badge-orange { color: #d97757; background: #f5e6df; }
+        .badge-blue { color: #6a9bcc; background: #e3eef7; }
+        .badge-gray { color: #b0aea5; background: #f0efe9; }
+
+        .btn-primary {
+            background: #d97757;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #b85e3a;
+        }
+
+        .btn-secondary {
+            background: #f0efe9;
+            color: #141413;
+            border: 1px solid #e8e6dc;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: #e8e6dc;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.4);
+        }
+
+        .modal-content {
+            background-color: #faf9f5;
+            margin: 5% auto;
+            padding: 0;
+            border: none;
+            border-radius: 12px;
+            width: 80%;
+            max-width: 600px;
+        }
+
+        .modal-header {
+            background: #ffffff;
+            padding: 20px 24px;
+            border-bottom: 1px solid #e8e6dc;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .close {
+            color: #b0aea5;
+            float: right;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #d97757;
+        }
+
+        .field-label {
+            display: block;
+            font-family: 'Roboto', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            color: #b0aea5;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 7px;
+        }
+
+        input, select, textarea {
+            background: #ffffff;
+            border: 1px solid #e8e6dc;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 14px;
+            color: #141413;
+            width: 100%;
+            margin-bottom: 16px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #d97757;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .followup-result {
+            background: #e8eddf;
+            border: 1px solid #b8ccaa;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+            color: #4a6a3a;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo">💎 Brazen Beauties</div>
+        <nav class="nav-links">
+            <a href="/">Dashboard</a>
+            <a href="/courses">Courses</a>
+            <a href="/social">Social Media</a>
+            <a href="/leads">Leads</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+            <div>
+                <h1 style="margin-bottom: 8px; color: #141413;">Lead Management</h1>
+                <p style="color: #b0aea5;">Capture and follow up with every opportunity</p>
+            </div>
+            <button class="btn-primary" onclick="openModal('addLeadModal')" style="width: auto; padding: 12px 24px;">Add New Lead</button>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Contact</th>
+                        <th>Interest</th>
+                        <th>Source</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for lead in leads %}
+                    <tr>
+                        <td style="font-weight: 600;">{{ lead.name }}</td>
+                        <td>
+                            {{ lead.email }}<br>
+                            {% if lead.phone %}<span style="color: #b0aea5; font-size: 12px;">{{ lead.phone }}</span>{% endif %}
+                        </td>
+                        <td>{{ lead.type }}</td>
+                        <td>{{ lead.source }}</td>
+                        <td>
+                            <span class="badge {% if lead.status == 'New' %}badge-orange{% elif lead.status == 'Contacted' %}badge-blue{% elif lead.status == 'Enrolled' %}badge-green{% else %}badge-gray{% endif %}">
+                                {{ lead.status }}
+                            </span>
+                        </td>
+                        <td style="color: #b0aea5; font-size: 12px;">
+                            {{ lead.date[:10] if lead.date else '' }}
+                        </td>
+                        <td>
+                            <button class="btn-secondary" onclick="openFollowup('{{ lead.id }}', '{{ lead.name }}', '{{ lead.type }}')">
+                                Follow Up
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Add Lead Modal -->
+    <div id="addLeadModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Lead</h3>
+                <span class="close" onclick="closeModal('addLeadModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addLeadForm">
+                    <div class="two-col">
+                        <div>
+                            <label class="field-label">Full Name</label>
+                            <input type="text" name="name" required>
+                        </div>
+                        <div>
+                            <label class="field-label">Email</label>
+                            <input type="email" name="email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="two-col">
+                        <div>
+                            <label class="field-label">Phone (Optional)</label>
+                            <input type="tel" name="phone">
+                        </div>
+                        <div>
+                            <label class="field-label">Interest Type</label>
+                            <select name="lead_type" required>
+                                <option value="">Select interest...</option>
+                                <option value="Course Interest">Course Interest</option>
+                                <option value="Event Inquiry">Event Inquiry</option>
+                                <option value="Custom Jewelry">Custom Jewelry</option>
+                                <option value="Consultation">Consultation</option>
+                                <option value="Permanent Jewelry">Permanent Jewelry</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <label class="field-label">Lead Source</label>
+                    <select name="source" required>
+                        <option value="">How did they find you?</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Website">Website</option>
+                        <option value="Event">Event</option>
+                        <option value="Referral">Referral</option>
+                        <option value="Phone Call">Phone Call</option>
+                    </select>
+                    
+                    <label class="field-label">Notes</label>
+                    <textarea name="notes" rows="3" placeholder="Any additional details..."></textarea>
+                    
+                    <button type="submit" class="btn-primary" style="width: 100%;">Add Lead</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Follow-up Modal -->
+    <div id="followupModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Send Follow-up Email</h3>
+                <span class="close" onclick="closeModal('followupModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="followupForm">
+                    <input type="hidden" name="lead_id" id="followupLeadId">
+                    
+                    <label class="field-label">Email Template</label>
+                    <select name="template_type" id="templateSelect" onchange="updateTemplate()">
+                        <option value="course_interest">Course Interest Follow-up</option>
+                        <option value="event_followup">Post-Event Follow-up</option>
+                        <option value="consultation">Consultation Request</option>
+                        <option value="custom">Write Custom Message</option>
+                    </select>
+                    
+                    <label class="field-label">Message</label>
+                    <textarea name="custom_message" id="emailMessage" rows="8" placeholder="AI will generate a personalized follow-up message..."></textarea>
+                    
+                    <button type="submit" class="btn-primary" style="width: 100%;">Generate & Send Email</button>
+                    
+                    <div id="followupResult" class="followup-result"></div>
+                </form>
+            </div>
+        </div>
